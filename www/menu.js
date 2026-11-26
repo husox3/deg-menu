@@ -84,7 +84,7 @@ window.MENU = {
       { ad: "Kasa Önü", ikon: "seker", urunler: [
         ["Protein Ocean (5 çeşit)", 130], ["Protein Stick", 130], ["Long Chips (Klasik / Acılı)", 130],
         ["Snickers (3 çeşit)", 150], ["ChocoBoo", 160], ["Melodi Çikolata", 80],
-        ["Chupa Chups", 25], ["Bebeto", 5]
+        ["Chupa Chups", 25]
       ]}
     ],
     // içecek fotoğrafları (kombolarda)
