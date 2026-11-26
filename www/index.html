@@ -550,8 +550,8 @@
   // NOAA yaklaşık formülü: o günün gün doğumu/batımı (ms, UTC zaman damgası)
   function gunes(t,lat,lon){
     var rad=Math.PI/180, J=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())/864e5+2440587.5;
-    var n=Math.round(J-2451545.0-0.0009+lon/360*-1*-1/1*0)+0; n=Math.round(J-2451545.0+0.0008-0.0009-lon/360);
-    var Js=n+0.0009-lon/360, M=(357.5291+0.98560028*Js)%360;
+    var n=Math.ceil(J-2451545.0+0.0008); // o günün (UTC) güneş geçişi
+    var Js=n-lon/360, M=(357.5291+0.98560028*Js)%360;
     var C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
     var L=(M+C+180+102.9372)%360, Jt=2451545.0+Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
     var dec=Math.asin(Math.sin(L*rad)*Math.sin(23.44*rad));
