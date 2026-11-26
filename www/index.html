@@ -371,6 +371,34 @@
   .ampul{position:absolute;width:1.3vmin;height:2vmin;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:yan 2.4s ease-in-out infinite}
   .ampul::before{content:"";position:absolute;left:30%;top:-.5vmin;width:40%;height:.6vmin;background:#3b3b30;border-radius:.1vmin}
   @keyframes yan{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+
+  /* ---- yılbaşı AÇIK (tema=acik): krem zemin + çam yeşili yazı + kırmızı/altın süs ---- */
+  .yilbasi.acik{--cream:#FBF6EC;--cream-2:#F2E9D8;--sage:#B8403A;--sage-deep:#2F6B4F;--sage-ink:#1F4A38;--sage-soft:rgba(47,107,79,.25);--sage-pale:rgba(47,107,79,.08);
+    --hl:#B8403A;--ring:rgba(201,162,74,.8);--art-fl:#C99466;--art-fm:#6B4A2F;color:#1F4A38}
+  html.yb.acik,.yilbasi.acik{background:#FBF6EC}
+  .yilbasi.acik .bg{background:radial-gradient(70vmax 60vmax at 20% 10%,rgba(47,107,79,.12),transparent 60%),radial-gradient(60vmax 50vmax at 85% 95%,rgba(184,64,58,.12),transparent 60%),linear-gradient(165deg,#FDF9F1,#F1E7D4)}
+  .yilbasi.acik .b1{background:#9CC3AE;opacity:.35}.yilbasi.acik .b2{background:#E7A39C;opacity:.3}
+  .yilbasi.acik .frame{border-color:rgba(201,162,74,.75)}
+  .yilbasi.acik .frame::after{border-color:rgba(184,64,58,.25)}
+  .yilbasi.acik.left{--pa:#B8403A;--pb:#D9665C}
+  .yilbasi.acik.right{--pa:#2F6B4F;--pb:#4E9474;--art-fm:#8A6440;--art-fl:#EAD6BF}
+  .yilbasi.acik .halo{box-shadow:0 0 6vmin rgba(201,162,74,.35)}
+  .yilbasi.acik .divider{background:linear-gradient(transparent,rgba(184,64,58,.45) 15%,rgba(184,64,58,.45) 85%,transparent)}
+  .yilbasi.acik .mrow .d,.yilbasi.acik .row .d{border-bottom-color:rgba(31,74,56,.25)}
+  .yilbasi.acik .mrow .ds{color:rgba(31,74,56,.65)}
+  .yilbasi.acik .strip{background:rgba(47,107,79,.06);box-shadow:inset 0 0 0 .2vmin rgba(201,162,74,.55)}
+  .yilbasi.acik .strip .st,.yilbasi.acik .strip .sp{border-color:rgba(201,162,74,.45)}
+  .yilbasi.acik .strip .si{color:#1F4A38}
+  .yilbasi.acik .tag{color:#B8403A}
+  .yilbasi.acik .sub,.yilbasi.acik .logoScene .kutlama{color:#A88430}
+  .yilbasi.acik .duo{box-shadow:0 2.4vmin 5vmin rgba(60,40,20,.18),inset 0 0 0 .25vmin rgba(201,162,74,.6)}
+  .yilbasi.acik .duo .arch,.yilbasi.acik .duo .circ{border-color:#C9A24A}
+  .yilbasi.acik .khead .lead,.yilbasi.acik .kfoot .gm{color:rgba(31,74,56,.75)}
+  .yilbasi.acik .khead .eyebrow,.yilbasi.acik .shead .eyebrow,.yilbasi.acik .tek .dey{color:#B8403A}
+  .yilbasi.acik .kdots i{background:rgba(31,74,56,.2)}.yilbasi.acik .kdots i.on{background:#B8403A}
+  .yilbasi.acik .tcard .ph{box-shadow:0 1.6vmin 3vmin rgba(60,40,20,.2)}
+  .yilbasi.acik .tek .dsc{color:#B8403A}
+  .yilbasi.acik .flake{opacity:.55}
   /* BÜYÜK YAZI (43" yan ekranlar uzaktan okunsun): açıklamalar gizli, ürün ve fiyat büyük */
   body.left .panel,body.right .panel{width:25%}
   body.left .menuScene,body.right .menuScene{padding:4.2vmin 4.6vmin 3.6vmin}
@@ -478,12 +506,12 @@
   var mq=(location.search.match(/[?&]m=(\d+)/)||[])[1]; if(mq){ S=Object.assign({},S,{menu:+mq}); }
   document.body.className=role+((M||C)?' fast':'');
   var tema=(location.search.match(/tema=(\w+)/)||[])[1]||window.TEMA||'normal';
-  if(tema==='yilbasi') yilbasiKur();
-  function yilbasiKur(){
-    document.body.className+=' yilbasi'; document.documentElement.className='yb';
-    // logo rengini altın-kreme çevir
+  if(tema==='yilbasi'||tema==='acik') yilbasiKur(tema==='acik');
+  function yilbasiKur(acik){
+    document.body.className+=' yilbasi'+(acik?' acik':''); document.documentElement.className='yb'+(acik?' acik':'');
+    // logo rengini altın-kreme (açıkta çam yeşili) çevir
     var cm=document.querySelector('#ink feColorMatrix');
-    if(cm) cm.setAttribute('values','0 0 0 0 0.957  0 0 0 0 0.867  0 0 0 0 0.62  0.33 0.33 0.33 0 0');
+    if(cm) cm.setAttribute('values',acik?'0 0 0 0 0.122  0 0 0 0 0.29  0 0 0 0 0.22  0.33 0.33 0.33 0 0':'0 0 0 0 0.957  0 0 0 0 0.867  0 0 0 0 0.62  0.33 0.33 0.33 0 0');
     // ışık zinciri
     var isik=document.createElement('div'); isik.className='isik';
     var n=22, tel='<svg class="tel" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="', ampHtml='', IR=['#FF5A4E','#FFD45E','#5FD38D','#FFF4D6','#FF8A3D'];
@@ -499,7 +527,7 @@
     // kar taneleri
     var kar=document.createElement('div'); kar.className='kar';
     var FL='<svg viewBox="0 0 24 24"><g stroke="COL"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/></g></svg>';
-    var renk=['#FFFFFF','#F4F7FA','#E8C46A','#FFFFFF','#DDE9EF'];
+    var renk=acik?['#9FB8C8','#C9A24A','#B8403A','#7FA6BC','#2F6B4F']:['#FFFFFF','#F4F7FA','#E8C46A','#FFFFFF','#DDE9EF'];
     for(var i=0;i<26;i++){
       var f=document.createElement('div'); f.className='flake';
       var sz=(1.2+Math.random()*2.4).toFixed(2);
@@ -597,7 +625,7 @@
 
   var logo=document.getElementById('logoScene'),menu=document.getElementById('menuScene'),tag=document.getElementById('tag');
   var tags={left:['Good Coffee, Good Mood'],right:['Good Coffee, Good Mood'],center:['Good Coffee, Good Mood','Coffee Company']}[role]||['Good Coffee, Good Mood'];
-  if(tema==='yilbasi') tags=['Mutlu Yıllar','Good Coffee, Good Mood'];
+  if(tema==='yilbasi'||tema==='acik') tags=['Mutlu Yıllar','Good Coffee, Good Mood'];
   var ti=0;
   function show(el){
     [].forEach.call(document.querySelectorAll('.scene'),function(s){s.classList.remove('on')});
