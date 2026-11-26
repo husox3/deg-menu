@@ -16,10 +16,13 @@ window.runCenter = function (C, S, show, playLogo) {
   C.tatlilar.forEach(function(t){fiyat[t[0]]=t[1]; foto[t[0]]=t[2]});
   C.diger.forEach(function(g){g.urunler.forEach(function(u){fiyat[u[0]]=u[1]})});
   for (var k in C.foto) foto[k]=C.foto[k];
-  function img(ad){return foto[ad]?'<img src="foto/'+foto[ad]+'.jpg">':''}
-  function img2(f){return '<img src="foto/'+f+'.jpg">'}
+  // http'de (simülasyon/video) tarayıcı önbelleğini atla; kutularda (file://) gerek yok
+  var FV=/^http/.test(location.protocol)?'?v='+Date.now():'';
+  function img(ad){return foto[ad]?'<img src="foto/'+foto[ad]+'.jpg'+FV+'">':''}
+  function img2(f){return '<img src="foto/'+f+'.jpg'+FV+'">'}
 
   if(C.komboFoto===false) document.getElementById('komboScene').className+=' fotosuz';
+  if(C.komboFoto==='tatli') document.getElementById('komboScene').className+=' tatlifoto'; // sadece tatlının gerçek fotoğrafı
   var kS=document.getElementById('komboScene'), tS=document.getElementById('tatliScene'), dS=document.getElementById('digerScene');
   var komb=C.kombolar.filter(function(k){return fiyat[k[0]]!=null && fiyat[k[1]]!=null});
   // ikişerli grupla (tek kalırsa ilk kombo ile tamamlanır)
@@ -59,14 +62,14 @@ window.runCenter = function (C, S, show, playLogo) {
     return '<div class="duo '+yer+'" style="--c:'+p[0]+';--a:'+p[1]+';--a2:'+p[2]+'">'+
       '<div class="arch">'+img(k[0])+'</div><div class="circ">'+img(k[1])+'</div><div class="plus">+</div>'+
       '<div class="txt">'+
-        '<div class="ktag">Kombo '+(idx+1)+'</div>'+
+        '<div class="ktag">Duo '+(idx<9?'0':'')+(idx+1)+'</div>'+
         '<div class="nm">'+esc(k[0])+'</div>'+
         '<div class="amp">&amp;</div>'+
         '<div class="nm">'+esc(k[1])+'</div>'+
         // not: ürün fiyatları dökümü gösterilmiyor (indirim/kampanya gibi görünmesin)
 
       '</div>'+
-      '<div class="badge">'+ring+'<div class="bin"><small>KOMBO</small><b>'+top+'<i>TL</i></b></div></div>'+
+      '<div class="badge">'+ring+'<div class="bin"><small>DUO</small><b>'+top+'<i>TL</i></b></div></div>'+
     '</div>';
   }
 
@@ -74,7 +77,7 @@ window.runCenter = function (C, S, show, playLogo) {
     var c=ciftler[ci], dots='';
     for(var j=0;j<ciftler.length;j++) dots+='<i'+(j===ci?' class="on"':'')+'></i>';
     kS.innerHTML=decoHtml+
-      '<div class="khead">'+cup+'<div class="eyebrow">'+(YB?'Yeni Yıl Kombosu':'Deg Kombo')+'</div><div class="script">Birlikte daha güzel</div><div class="lead">'+(YB?'Mutlu yıllar, afiyet olsun':'Tatlını seç, kahven yanında')+'</div></div>'+
+      '<div class="khead">'+cup+'<div class="eyebrow">'+(YB?'Yeni Yıl Duoları':'Deg Duo')+'</div><div class="script">Birlikte daha güzel</div><div class="lead">'+(YB?'Mutlu yıllar, afiyet olsun':'Tatlını seç, kahven yanında')+'</div></div>'+
       '<div class="kfoot">'+mini+'<div class="gm">Good Coffee, Good Mood</div><div class="kdots">'+dots+'</div></div>'+
       kart(c[0],'A')+kart(c[1],'B');
   }
@@ -94,6 +97,7 @@ window.runCenter = function (C, S, show, playLogo) {
   var DPAL=[PAL[1],PAL[0],PAL[3]];
   var DIKON={
     sandvic:'<path d="M3 10c0-3 4-6 9-6s9 3 9 6z"/><path d="M3 13h18"/><path d="M4 16h16l-1 3H5z"/><path d="M3 13c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/>',
+    pasta:'<path d="M3 20h18"/><path d="M4 20v-7l14-6 2 2v11"/><path d="M4 13l14-6"/><path d="M4 16.5h16"/><path d="M15 4.5c0-1.2 1-2 2-2"/><circle cx="17" cy="5" r="1"/>',
     seker:'<path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"/><path d="M8 12L3 8.5v7z"/><path d="M16 12l5-3.5v7z"/><path d="M10.5 9.5l3 5"/>'
   };
   var dh='';
@@ -118,6 +122,7 @@ window.runCenter = function (C, S, show, playLogo) {
     dS.className+=' tek';
   }
   dS.innerHTML=dh;
+  if(C.diger.length>=3) dS.className+=' uc';
 
   // akış: kombo çifti, kombo çifti, tatlı, kombo çifti, diğer; her birinin arasında logo
   var seq=[];
@@ -134,26 +139,33 @@ window.runCenter = function (C, S, show, playLogo) {
     dS.parentNode.insertBefore(aS,dS.nextSibling);
     C.afisler.forEach(function(a,ai){ seq.push(['a',ai]); });
   }
-  // her sahne geçişinde logo (süre: SURE.logo)
-  var seq2=[]; seq.forEach(function(x){ seq2.push(x); seq2.push(['l']); }); seq=seq2;
-
-  var p=0, hiT, hi=-1;
-  // test için: ?s=center&at=t (t=tatlı, d=diğer, k=kombo)
-  var at=(location.search.match(/at=(\w)/)||[])[1];
-  if(at) for(var q=0;q<seq.length;q++) if(seq[q][0]===at){p=q;break;}
-  function step(){
-    if(p===seq.length-1 && window.degTur) window.degTur(); // son logo: sarmalayıcıya haber ver
-    var s=seq[p]; p=(p+1)%seq.length;
-    clearInterval(hiT);
-    if(s[0]==='k'){ renderCift(s[1]); show(kS); setTimeout(step,S.kombo*1000); }
-    else if(s[0]==='t'){
-      show(tS);
-      hiT=setInterval(function(){ if(hi>=0)cards[hi].classList.remove('hi'); hi=(hi+1)%cards.length; cards[hi].classList.add('hi'); },3000);
-      setTimeout(function(){ if(hi>=0)cards[hi].classList.remove('hi'); hi=-1; step(); },S.tatli*1000);
-    }
-    else if(s[0]==='d'){ show(dS); setTimeout(step,S.diger*1000); }
-    else if(s[0]==='a'){ var a=C.afisler[s[1]]; aS.innerHTML='<img src="afis/'+a.dosya+'">'; show(aS); setTimeout(step,(a.sure||10)*1000); }
-    else { playLogo(step); }
+  // zaman çizelgesi: tur logo ile başlar, her sahneden önce logo. Saat senkronlu (yan ekranlarla aynı anda logo).
+  var segs=[], tt=0;
+  seq.forEach(function(x){
+    segs.push({k:['l'],t0:tt}); tt+=S.logo*1000;
+    var d=x[0]==='k'?S.kombo:x[0]==='t'?S.tatli:x[0]==='d'?S.diger:x[0]==='a'?(C.afisler[x[1]].sure||10):5;
+    segs.push({k:x,t0:tt}); tt+=d*1000;
+  });
+  var P=(S.dongu||0)*1000||tt;
+  if(P!==tt) console.log('uyarı: orta tur '+tt+' ms, dongu '+P+' ms; son sahne uzatılır/kısalır');
+  segs.forEach(function(g,i){ g.t1=i+1<segs.length?segs[i+1].t0:P; });
+  // test için: ?at=t|d|a o sahneden başlat (saati kaydırır, simülasyonda senkron bozulur)
+  var at=(location.search.match(/at=(\w)/)||[])[1], OFS=0;
+  if(at) for(var q=0;q<segs.length;q++) if(segs[q].k[0]===at){ OFS=segs[q].t0-(Date.now()%P)+P; break; }
+  var aktif=-1, hiT, hi=-1;
+  function sahne(s){
+    clearInterval(hiT); if(hi>=0){cards[hi].classList.remove('hi'); hi=-1;}
+    if(s[0]==='k'){ renderCift(s[1]); show(kS); }
+    else if(s[0]==='t'){ show(tS); hiT=setInterval(function(){ if(hi>=0)cards[hi].classList.remove('hi'); hi=(hi+1)%cards.length; cards[hi].classList.add('hi'); },3000); }
+    else if(s[0]==='d'){ show(dS); }
+    else if(s[0]==='a'){ var a=C.afisler[s[1]]; aS.innerHTML='<img src="afis/'+a.dosya+'">'; show(aS); }
+    else { playLogo(function(){}); }
   }
-  step();
+  function senk(){
+    var ph=(Date.now()+OFS)%P, i=0;
+    while(i<segs.length-1 && ph>=segs[i].t1) i++;
+    if(i!==aktif){ if(i===0 && window.degTur) window.degTur(); aktif=i; sahne(segs[i].k); }
+    setTimeout(senk, segs[i].t1-ph+15);
+  }
+  senk();
 };

@@ -6,9 +6,14 @@ window.MENU = {
     baslik: "SICAK İÇECEKLER",
     alt: "Sıcacık bir mola",
     // alttaki şerit (kasa: Çaylar)
-    serit: { ad: "Bitki Çayları", foto: "bitki-cayi", renk: "adacayi", urunler: [
+    serit: [
+      { ad: "Bitki Çayları", foto: "bitki-cayi", renk: "adacayi", urunler: [
         ["Ada Çayı", 140], ["Ihlamur", 140], ["Yeşil Çay", 140], ["Elma Çayı", 140], ["Nane Limon", 140]
       ]},
+      { ad: "Salep", ikon: "fincan", renk: "seftali", urunler: [
+        ["Klasik", 200], ["Antep Fıstıklı", 235], ["Frambuazlı", 235]
+      ]}
+    ],
     one: [
       ["cappuccino", "Cappuccino"], ["latte", "Latte"], ["turk", "Türk Kahvesi"],
       ["cikolata", "Belçika Sıcak Çikolata"], ["espresso", "Espresso Double"], ["cay", "İnce Belli Çay"]
@@ -22,7 +27,8 @@ window.MENU = {
         ]},
         { ad: "Çikolatalı", ikon: "cikolata", renk: "cikolata", urunler: [
           ["Sıcak Çikolata", 230, "Çikolata, sıcak süt"], ["Belçika Sıcak Çikolata", 240, "Belçika çikolatası, sıcak süt"],
-          ["Belçika White Mocha", 250, "Espresso, beyaz Belçika çikolatası, süt"], ["Belçika Mocha", 250, "Espresso, Belçika çikolatası, süt"]
+          ["Belçika White Mocha", 250, "Espresso, beyaz Belçika çikolatası, süt"], ["Belçika Mocha", 250, "Espresso, Belçika çikolatası, süt"],
+          ["Kremalı Sıcak Çikolata", 260, "Sıcak çikolata, krema"]
         ]}
       ],
       [
@@ -32,8 +38,7 @@ window.MENU = {
         ]},
         { ad: "Geleneksel & Demleme", ikon: "cezve", renk: "adacayi", urunler: [
           ["Türk Kahvesi", 180, "Cezvede geleneksel usulle pişirilir"], ["Türk Kahvesi Duble", 210, "Duble porsiyon Türk kahvesi"], ["Filtre Kahve", 155, "Taze demlenmiş filtre kahve"],
-          ["Filtre Kahve Sütlü", 155, "Filtre kahve, sıcak süt"], ["İnce Belli Çay", 90, "Taze demlenmiş siyah çay"], ["Kupa Çay", 110, "Kupada siyah çay"],
-          ["Salep", 200, "Salep, sıcak süt, tarçın"]
+          ["Filtre Kahve Sütlü", 155, "Filtre kahve, sıcak süt"], ["İnce Belli Çay", 90, "Taze demlenmiş siyah çay"], ["Kupa Çay", 110, "Kupada siyah çay"]
         ]}
       ]
     ]
@@ -42,19 +47,21 @@ window.MENU = {
     // Afişler: sadece LG'de (orta ekran) akışın sonunda, her biri kendi süresi kadar gösterilir.
     // Yeni afiş: resmi www/afis/ içine koy, buraya bir satır ekle.
     afisler: [
-      { dosya: "matcha.jpg", sure: 10 }
+      { dosya: "matcha.jpg", sure: 20 }
     ],
-    // kombolarda fotoğraf: gerçek kombo fotoğrafları gelene kadar kapalı (false)
-    komboFoto: false,
+    // kombolarda fotoğraf: false = yok, 'tatli' = sadece tatlının kafe fotoğrafı (içecek fotoğrafları internetten olduğu için gösterilmiyor), true = ikisi
+    komboFoto: 'tatli',
     // Kombolar: [tatlı, içecek]. Fiyat = ikisinin toplamı, en yakın 50 TL'ye AŞAĞI yuvarlanır (385→350, 420→400).
-    kombolar: [
-      ["San Sebastian", "Filtre Kahve"],
-      ["Fıstıklı Dubai Mono", "Türk Kahvesi"],
-      ["Tiramisu Cheesecake", "Latte"],
-      ["Beyaz Çikolatalı Brownie", "Iced Americano"],
-      ["Mozaik Pasta", "İnce Belli Çay"],
-      ["Limonlu Cheesecake", "Filtre Kahve"]
-    ],
+    // Duolar/kombolar 2026-11-26 Hüseyin isteğiyle kaldırıldı. Geri açmak için alttaki listeyi kombolar'a geri koy.
+    kombolar: [],
+    // kombolar: [
+    // ["San Sebastian", "Filtre Kahve"],
+    // ["Fıstıklı Dubai Mono", "Türk Kahvesi"],
+    // ["Tiramisu Cheesecake", "Latte"],
+    // ["Beyaz Çikolatalı Brownie", "Iced Americano"],
+    // ["Mozaik Pasta", "İnce Belli Çay"],
+    // ["Limonlu Cheesecake", "Filtre Kahve"]
+    // ],
     tatlilar: [
       ["Beyaz Çikolatalı Brownie", 220, "brownie"], ["Limonlu Cheesecake", 200, "limonlu-cheesecake"],
       ["Fıstıklı Dubai Mono", 240, "dubai-mono"], ["Crispy Mono Pasta", 230, "crispy-mono"],
@@ -63,9 +70,16 @@ window.MENU = {
       ["Mozaik Pasta", 230, "mozaik"]
     ],
     diger: [
-      { ad: "Sandviçler", ikon: "sandvic", urunler: [
+      { ad: "Pasta & Kek", ikon: "pasta", urunler: [
+        ["Blueberry Pasta", 210], ["Fıstık Aşkı", 210], ["Orman Meyveli Pasta", 220],
+        ["Red Velvet", 200], ["Siyah Profiterollü Pasta", 200], ["Çikolatalı Cheesecake", 210],
+        ["Marble Kek", 190], ["Portakallı Çikolatalı Kek", 200], ["Çikolatalı Cookie", 210]
+      ]},
+      { ad: "Sandviç & Kruvasan", ikon: "sandvic", urunler: [
         ["4 Peynirli Bun Sandviç", 240], ["Dana Jambonlu Bagel", 240], ["Pollo Panini", 250],
-        ["Cheddarlı Hindi Füme Panini", 260], ["İtalyan Sandviç", 260], ["Focaccia Suda Mozarella", 280]
+        ["Cheddarlı Hindi Füme Panini", 260], ["İtalyan Sandviç", 260], ["Ekşi Mayalı Sandviç", 260],
+        ["Focaccia Suda Mozarella", 280], ["Sade Kruvasan", 210], ["Kaşarlı Kruvasan", 230],
+        ["Hindi Füme Kaşarlı Kruvasan", 250]
       ]},
       { ad: "Kasa Önü", ikon: "seker", urunler: [
         ["Protein Ocean (5 çeşit)", 130], ["Protein Stick", 130], ["Long Chips (Klasik / Acılı)", 130],
@@ -117,5 +131,7 @@ window.MENU = {
 };
 // Süreler (saniye): menü ekranı, araya giren logo, paneldeki öne çıkan ürünün değişme aralığı
 // Tema: "normal" veya "yilbasi"
-window.TEMA = "yilbasi";
-window.SURE = { menu: 60, logo: 3, one: 7, kombo: 14, tatli: 30, diger: 20 };
+window.TEMA = "oto";
+// dongu: ortak tur (sn). Yan ekranlar: dongu-logo kadar menü + logo. LG: logo,tatlı,logo,liste,logo,afiş.
+// Hepsi cihaz saatine (Date.now) göre hizalı: turun 0. saniyesinde üç ekranda aynı anda logo başlar.
+window.SURE = { menu: 66, logo: 3, one: 7, kombo: 14, tatli: 20, diger: 20, dongu: 69 };

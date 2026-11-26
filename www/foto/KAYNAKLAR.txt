@@ -17,3 +17,7 @@ kurabiye.jpg  <-  https://commons.wikimedia.org/wiki/Special:FilePath/Sesame_coo
 bitki-cayi.jpg  <-  https://commons.wikimedia.org/wiki/Special:FilePath/Herbal-tea-for-daily-support.jpg?width=900
 
 brownie.jpg, devils.jpg: Deg Coffee Company'nin kendi Instagram gönderisinden (@deg.coffee, "Bir dilim yetmez" gönderisi). Eski geçici fotoğraflar: foto-eski/
+
+2026-11-26: Tatlıların hepsi Deg Coffee'nin kendi stüdyo fotoğraflarıyla değiştirildi (Hüseyin AirDrop, ~/Desktop/*.JPG, kare kırpıldı).
+Eskiler: foto-eski/20261126/. Eşleşme: brownie=135e8f7c, limonlu-cheesecake=0d4221ff, dubai-mono=8cee1c83, crispy-mono=6610800e,
+red-loves=592c98ed, san-sebastian=761b7e4e, tiramisu-cheesecake=92b7587f, devils=e4e85c76, mozaik=4a677e8e (düşük çözünürlük 382x512).

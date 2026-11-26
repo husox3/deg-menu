@@ -108,6 +108,16 @@
   .panel .mini{height:5.5vmin;margin-top:1.5vmin;opacity:.9}
 
   .cwrap{flex:1;display:flex;flex-direction:column;min-width:0}
+  /* iki şerit yan yana (bitki çayları + salep) */
+  .strips{display:flex;gap:1.6vmin;margin-top:2vmin}.strips .strip{margin-top:0;flex:1 1 0;min-width:0;padding:1.1vmin 1.8vmin}
+  .strips .strip:first-child{flex-grow:1.25}
+  .strips .strip .sic{width:7vmin;height:7vmin;margin-right:1.5vmin}
+  .strips .strip .st{font-size:2.8vmin;margin-right:1.6vmin;padding-right:1.6vmin}
+  body.left .strips .strip .si{font-size:2.35vmin;line-height:1.4;white-space:normal}
+  .strips .strip .sp{margin-left:1.2vmin;padding-left:1.6vmin}
+  /* dar şeritte satır başı/sonunda kalan noktalar karışık duruyor: nokta yerine boşluk */
+  .strips .si i{display:none}.strips .si{display:grid;grid-template-columns:auto;column-gap:2.4vmin;justify-content:start}
+  .strips .strip:first-child .si{grid-template-columns:auto auto}
   .strip{display:flex;align-items:center;margin-top:2.2vmin;padding:1.4vmin 2.4vmin;border-radius:2vmin;background:var(--tint,#E4E9D9);
     box-shadow:0 1.2vmin 2.6vmin rgba(78,60,40,.08)}
   .strip .sic{flex:none;width:8.4vmin;height:8.4vmin;border-radius:50%;overflow:hidden;border:.5vmin solid #fff;margin-right:2.2vmin;background:#fff;
@@ -293,6 +303,12 @@
   .dcol .row .p{color:var(--a,var(--sage-deep))}
   .digerScene .row{font-size:2.9vmin}
   .digerScene.tek{justify-content:center}
+  /* üç grup: daha dar sütunlar, hepsi üstten hizalı */
+  .digerScene.uc{align-items:flex-start;padding:9vmin 4vmin 5vmin}
+  .uc .dcol{padding:0 2.4vmin}
+  .uc .dico{width:15vmin;height:15vmin;margin-bottom:2vmin}.uc .dico svg{width:8.5vmin;height:8.5vmin}
+  .digerScene.uc .row{font-size:3.1vmin;line-height:1.55}
+  .uc .dcol h3{font-size:2.5vmin;margin-bottom:1.8vmin}
   .tek .dcol{flex:none;display:flex;align-items:center;border:0;padding:0}
   .tek .dimg{width:44vmin;height:44vmin;margin:0 8vmin 0 0;border-width:1.4vmin}
   .tek .dlist{width:76vmin}
@@ -399,8 +415,22 @@
   .yilbasi.acik .tcard .ph{box-shadow:0 1.6vmin 3vmin rgba(60,40,20,.2)}
   .yilbasi.acik .tek .dsc{color:#B8403A}
   .yilbasi.acik .flake{opacity:.55}
+  /* açık zeminde altın yazılar okunmuyor: koyu renge (grubun kendi rengi) çek */
+  .yilbasi.acik .dcol h3,.yilbasi.acik .dcol .row .p,.yilbasi.acik .tek .dey,.yilbasi.acik .tek .dsc{color:var(--c)}
+  .yilbasi.acik .dcol .row .n{color:#1F4A38}
+  .yilbasi.acik .badge svg text{fill:#8A6A1E}
+  .yilbasi.acik .badge svg circle{stroke:#A88430;opacity:.8}
+  .yilbasi.acik .tcard .pr{background:#1F4A38;color:#F7E7B8}
+  .yilbasi.acik .row .p{color:#7A2C1C}
   /* BÜYÜK YAZI (43" yan ekranlar uzaktan okunsun): açıklamalar gizli, ürün ve fiyat büyük */
   body.left .panel,body.right .panel{width:25%}
+  /* sol ekran 3 sütun: görsel panel daralır, sütunlar genişler */
+  body.left.uc3 .panel{width:19%}body.left.uc3 .menuScene{padding-left:3vmin;padding-right:3.4vmin}body.left.uc3 .col{padding:0 1.6vmin;min-width:0;flex:1 1 0}
+  body.left.uc3 .col:nth-child(2){flex-grow:1.12}
+  /* sütunlar üstten hizalı, başlıklar aynı çizgide */
+  body.left.uc3 .cols{align-items:flex-start;padding-top:3vmin}
+  body.left.uc3 .panel .ttl{font-size:4.6vmin}body.left.uc3 .cwrap{margin-right:1.5vmin}
+  body.left.uc3 .mrow .rl{font-size:3.15vmin}body.left.uc3 .gh{white-space:nowrap;letter-spacing:.3vmin}
   body.left .menuScene,body.right .menuScene{padding:4.2vmin 4.6vmin 3.6vmin}
   body.left .col,body.right .col{padding:0 1.8vmin}
   body.left .mrow .ds,body.right .mrow .ds{display:none}
@@ -414,6 +444,10 @@
   body.left .strip .st,body.right .strip .st{font-size:3.4vmin}
   body.left .strip,body.right .strip{margin-top:1.8vmin;padding:1.2vmin 2.2vmin}
   /* kombolar fotoğrafsız (gerçek fotoğraflar gelene kadar) */
+  .tatlifoto .duo .circ,.tatlifoto .duo .plus{display:none}
+  .tatlifoto .duo.A .txt{left:36%}
+  .tatlifoto .duo.B .txt{left:18%;right:36%;align-items:flex-end;text-align:right}.tatlifoto .duo.B .ktag{align-self:flex-end}
+  .tatlifoto .duo .arch img{object-position:50% 60%}
   .fotosuz .duo .arch,.fotosuz .duo .circ,.fotosuz .duo .plus{display:none}
   .fotosuz .duo.A .txt{left:8%;right:20%;top:0}
   .fotosuz .duo.B .txt{left:20%;right:8%;bottom:0;align-items:flex-end;text-align:right}
@@ -506,6 +540,25 @@
   var mq=(location.search.match(/[?&]m=(\d+)/)||[])[1]; if(mq){ S=Object.assign({},S,{menu:+mq}); }
   document.body.className=role+((M||C)?' fast':'');
   var tema=(location.search.match(/tema=(\w+)/)||[])[1]||window.TEMA||'normal';
+  // tema "oto": Maslak (Sarıyer) gün doğumu-batımı arası açık, gece koyu yılbaşı; geçişte sayfa kendini yeniler
+  if(tema==='oto'){
+    var gn=gunes(new Date(),41.1086,29.0219), simdi=Date.now();
+    tema=(simdi>=gn.dogus&&simdi<gn.batis)?'acik':'yilbasi';
+    var sonraki=simdi<gn.dogus?gn.dogus:simdi<gn.batis?gn.batis:gunes(new Date(simdi+864e5),41.1086,29.0219).dogus;
+    setTimeout(function(){location.reload();},Math.max(60000,sonraki-simdi+30000));
+  }
+  // NOAA yaklaşık formülü: o günün gün doğumu/batımı (ms, UTC zaman damgası)
+  function gunes(t,lat,lon){
+    var rad=Math.PI/180, J=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())/864e5+2440587.5;
+    var n=Math.round(J-2451545.0-0.0009+lon/360*-1*-1/1*0)+0; n=Math.round(J-2451545.0+0.0008-0.0009-lon/360);
+    var Js=n+0.0009-lon/360, M=(357.5291+0.98560028*Js)%360;
+    var C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
+    var L=(M+C+180+102.9372)%360, Jt=2451545.0+Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
+    var dec=Math.asin(Math.sin(L*rad)*Math.sin(23.44*rad));
+    var w=Math.acos((Math.sin(-0.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))/rad;
+    var ms=function(j){return (j-2440587.5)*864e5;};
+    return {dogus:ms(Jt-w/360), batis:ms(Jt+w/360)};
+  }
   if(tema==='yilbasi'||tema==='acik') yilbasiKur(tema==='acik');
   function yilbasiKur(acik){
     document.body.className+=' yilbasi'+(acik?' acik':''); document.documentElement.className='yb'+(acik?' acik':'');
@@ -585,17 +638,37 @@
       html+='</div>';
     });
     document.getElementById('cols').innerHTML=html;
+    if(M.gruplar.length>=3) document.body.className+=' uc3';
+    // sığdır: ürün sayısı artıp alt şerit ekrandan taşarsa sütunları orantılı küçült
+    var sigdir=function(){
+      var cw=document.querySelector('.cwrap'), c=document.getElementById('cols'), st=document.getElementById('strip'); if(!cw||!c) return;
+      c.style.zoom=1;
+      var ic=0; for(var i=0;i<c.children.length;i++) ic=Math.max(ic,c.children[i].offsetHeight);
+      var sh=st&&st.offsetHeight?st.offsetHeight+parseFloat(getComputedStyle(st).marginTop||0):0;
+      var bos=cw.clientHeight-sh-8;
+      if(ic>bos&&ic>0) c.style.zoom=Math.max(0.7,bos/ic).toFixed(3);
+    };
+    setTimeout(sigdir,60); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sigdir);
 
     // alt şerit (bitki çayları / meşrubat)
-    var sr=M.serit, stEl=document.getElementById('strip');
-    if(sr){
+    var stEl=document.getElementById('strip'), seritler=M.serit?(M.serit.length!=null?M.serit:[M.serit]):[];
+    var SISE2='<svg viewBox="0 0 24 24"><path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z"/><path d="M8 12h8M8 17h8"/></svg>';
+    var FINCAN='<svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg>';
+    var seritHtml=function(sr,tekli){
       var rk2=RENK[sr.renk]||RENK.adacayi, ayni=sr.urunler.every(function(u){return u[1]===sr.urunler[0][1]});
-      var SISE2='<svg viewBox="0 0 24 24"><path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z"/><path d="M8 12h8M8 17h8"/></svg>';
       var items=sr.urunler.map(function(u){return '<span>'+esc(u[0])+(ayni?'':'<b>'+u[1]+'<small>TL</small></b>')+'</span>'}).join(' <i>·</i> ');
-      stEl.style.cssText='--acc:'+rk2[0]+';--tint:'+rk2[1];
-      stEl.innerHTML='<div class="sic">'+(sr.foto?'<img src="foto/'+sr.foto+'.jpg">':SISE2)+'</div>'+
+      return '<div class="'+(tekli?'':'strip ')+'" style="--acc:'+rk2[0]+';--tint:'+rk2[1]+'">'.replace('class=""','')+
+        '<div class="sic">'+(sr.foto?'<img src="foto/'+sr.foto+'.jpg">':(sr.ikon==='fincan'?FINCAN:SISE2))+'</div>'+
         '<div class="st">'+esc(sr.ad).replace(' ','<br>')+'</div><div class="si">'+items+'</div>'+
-        (ayni?'<div class="sp"><small>HER BİRİ</small><b>'+sr.urunler[0][1]+'<small>TL</small></b></div>':'');
+        (ayni?'<div class="sp"><small>HER BİRİ</small><b>'+sr.urunler[0][1]+'<small>TL</small></b></div>':'')+'</div>';
+    };
+    if(seritler.length===1){
+      var rk1=RENK[seritler[0].renk]||RENK.adacayi;
+      stEl.style.cssText='--acc:'+rk1[0]+';--tint:'+rk1[1];
+      stEl.innerHTML=seritHtml(seritler[0],true).replace(/^<div[^>]*>/,'').replace(/<\/div>$/,'');
+    } else if(seritler.length>1){
+      stEl.className='strips';
+      stEl.innerHTML=seritler.map(function(x){return seritHtml(x,false)}).join('');
     } else stEl.style.display='none';
     rows=[].slice.call(document.querySelectorAll('.mrow'));
 
@@ -642,7 +715,15 @@
   }
   function tur(){ try{ if(parent!==window) parent.postMessage('tur','*'); }catch(e){} }
   window.degTur=tur;
-  function loop(){ if(M){playMenu(function(){tur();playLogo(loop)})} else if(C){window.runCenter(C,S,show,playLogo)} else {playLogo(loop)} }
+  // saat senkronu: tur başında (Date.now() % dongu === 0) üç ekranda aynı anda logo
+  var P=(S.dongu||69)*1000, L=S.logo*1000, durum='';
+  function senkYan(){
+    var ph=Date.now()%P;
+    if(ph<L){ if(durum!=='l'){ durum='l'; tur(); clearInterval(fT); tag.textContent=tags[ti++%tags.length]; show(logo);} setTimeout(senkYan,L-ph+15); }
+    else { if(durum!=='m'){ durum='m'; show(menu); clearInterval(fT);
+             setTimeout(function(){nextFeat();clearInterval(fT);fT=setInterval(nextFeat,S.one*1000)},1200);} setTimeout(senkYan,P-ph+15); }
+  }
+  function loop(){ if(M){senkYan()} else if(C){window.runCenter(C,S,show,playLogo)} else {playLogo(loop)} }
   loop();
 
   // günde bir kez yenile (bellek sızıntısına karşı)
