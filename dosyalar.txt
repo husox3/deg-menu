@@ -32,6 +32,7 @@ foto/tiramisu-cheesecake.jpg
 foto/turk-kahvesi.jpg
 index.html
 lg-logo.jpg
+lg-menu-acik.senk
 lg-menu.senk
 menu.js
 wordmark.png
