@@ -309,6 +309,13 @@
   .uc .dico{width:15vmin;height:15vmin;margin-bottom:2vmin}.uc .dico svg{width:8.5vmin;height:8.5vmin}
   .digerScene.uc .row{font-size:3.1vmin;line-height:1.55}
   .uc .dcol h3{font-size:2.5vmin;margin-bottom:1.8vmin}
+  /* dört grup (2026-11-30): daha dar sütun, küçük ikon */
+  .digerScene.dort{padding:9vmin 4vmin 4vmin}
+  .dort .dcol{padding:0 1.8vmin;flex:1 1 auto}
+  .dort .row .n{white-space:nowrap}
+  .dort .dico{width:14vmin;height:14vmin;margin-bottom:2.2vmin}.dort .dico svg{width:8vmin;height:8vmin}
+  .digerScene.dort .row{font-size:2.5vmin;line-height:2.2}
+  .dort .dcol h3{font-size:2.4vmin;letter-spacing:.45vmin;margin-bottom:2.2vmin}
   .tek .dcol{flex:none;display:flex;align-items:center;border:0;padding:0}
   .tek .dimg{width:44vmin;height:44vmin;margin:0 8vmin 0 0;border-width:1.4vmin}
   .tek .dlist{width:76vmin}
@@ -645,7 +652,7 @@
       c.style.zoom=1;
       var ic=0; for(var i=0;i<c.children.length;i++) ic=Math.max(ic,c.children[i].offsetHeight);
       var sh=st&&st.offsetHeight?st.offsetHeight+parseFloat(getComputedStyle(st).marginTop||0):0;
-      var bos=cw.clientHeight-sh-8;
+      var bos=cw.clientHeight-sh-8-window.innerHeight*0.03; // 2026-11-30: şerit çerçeveye taşmasın
       if(ic>bos&&ic>0) c.style.zoom=Math.max(0.7,bos/ic).toFixed(3);
     };
     setTimeout(sigdir,60); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sigdir);

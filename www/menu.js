@@ -34,7 +34,8 @@ window.MENU = {
       [
         { ad: "Aromalı", ikon: "yaprak", renk: "karamel", urunler: [
           ["Karamel Macchiato", 220, "Süt, vanilya, espresso, karamel sos"], ["Hazelnut Latte", 215, "Latte, fındık aroması"], ["Toffee Nut Latte", 215, "Latte, toffee ve fındık aroması"],
-          ["Cinnamon", 210, "Latte, tarçın aroması"], ["Chai Tea Latte", 220, "Baharatlı chai, sıcak süt"], ["Matcha", 240, "Matcha, sıcak süt"]
+          ["Cinnamon", 210, "Latte, tarçın aroması"], ["Chai Tea Latte", 220, "Baharatlı chai, sıcak süt"], ["Matcha", 240, "Matcha, sıcak süt"],
+          ["Lotus Latte", 240, "Latte, Lotus karamelize bisküvi sosu"], ["Spanish Latte", 240, "Espresso, süt, yoğunlaştırılmış süt"]
         ]},
         { ad: "Geleneksel & Demleme", ikon: "cezve", renk: "adacayi", urunler: [
           ["Türk Kahvesi", 180, "Cezvede geleneksel usulle pişirilir"], ["Türk Kahvesi Duble", 210, "Duble porsiyon Türk kahvesi"], ["Filtre Kahve", 155, "Taze demlenmiş filtre kahve"],
@@ -75,11 +76,16 @@ window.MENU = {
         ["Red Velvet", 200], ["Siyah Profiterollü Pasta", 200], ["Çikolatalı Cheesecake", 210],
         ["Marble Kek", 190], ["Portakallı Çikolatalı Kek", 200], ["Çikolatalı Cookie", 210]
       ]},
-      { ad: "Sandviç & Kruvasan", ikon: "sandvic", urunler: [
-        ["4 Peynirli Bun Sandviç", 240], ["Dana Jambonlu Bagel", 240], ["Pollo Panini", 250],
-        ["Cheddarlı Hindi Füme Panini", 260], ["İtalyan Sandviç", 260], ["Ekşi Mayalı Sandviç", 260],
-        ["Focaccia Suda Mozarella", 280], ["Sade Kruvasan", 210], ["Kaşarlı Kruvasan", 230],
-        ["Hindi Füme Kaşarlı Kruvasan", 250]
+      // 2026-11-30: yeni sandviçler eklendi, grup ikiye bölündü (LG liste ekranı 4 sütun)
+      { ad: "Sandviç & Tost", ikon: "sandvic", urunler: [
+        ["Aperto Rosso Sandviç", 210], ["Pizza Tost", 180], ["Tavuk Fileto Panini", 250],
+        ["Hamburger Füme Jambon", 220], ["Gurme Barbekü Sandviç", 260], ["Deluxe Beef Sandviç", 230],
+        ["Acukalı Bazlama Sandviç", 180], ["4 Peynirli Bun Sandviç", 240], ["İtalyan Sandviç", 260]
+      ]},
+      { ad: "Panini & Kruvasan", ikon: "kruvasan", urunler: [
+        ["Ekşi Mayalı Sandviç", 260], ["Pollo Panini", 250], ["Cheddarlı Hindi Füme Panini", 260],
+        ["Dana Jambonlu Bagel", 240], ["Focaccia Suda Mozarella", 280], ["Sade Kruvasan", 210],
+        ["Kaşarlı Kruvasan", 230], ["Hindi Füme Kaşarlı Kruvasan", 250]
       ]},
       { ad: "Kasa Önü", ikon: "seker", urunler: [
         ["Protein Ocean (5 çeşit)", 130], ["Protein Stick", 130], ["Long Chips (Klasik / Acılı)", 130],
@@ -111,19 +117,20 @@ window.MENU = {
         { ad: "Demleme & Matcha", ikon: "damla", renk: "mavi", urunler: [
           ["Filtre Kahve Ice", 165, "Filtre kahve, buz"], ["Filtre Kahve Sütlü Ice", 165, "Filtre kahve, soğuk süt, buz"],
           ["Iced Matcha", 250, "Matcha, soğuk süt, buz"]
+        ]},
+        { ad: "Bubble Tea", ikon: "damla", renk: "adacayi", urunler: [
+          ["Aloe Vera Bubble Tea", 240, "Aloe vera, tapyoka incileri"], ["Mango Lime Bubble Tea", 240, "Mango ve lime, tapyoka incileri"]
         ]}
       ],
       [
         { ad: "Aromalı", ikon: "yaprak", renk: "seftali", urunler: [
           ["Karamel Macchiato Ice", 230, "Süt, vanilya, espresso, karamel sos, buz"], ["Hazelnut Ice", 225, "Soğuk latte, fındık aroması"], ["Toffee Nut Ice", 235, "Soğuk latte, toffee aroması"],
-          ["Chai Tea Latte Ice", 230, "Baharatlı chai, soğuk süt, buz"]
+          ["Chai Tea Latte Ice", 230, "Baharatlı chai, soğuk süt, buz"],
+          ["Lotus Latte Ice", 250, "Soğuk latte, Lotus karamelize bisküvi sosu, buz"], ["Spanish Latte Ice", 250, "Espresso, soğuk süt, yoğunlaştırılmış süt, buz"]
         ]},
         { ad: "Belçika Çikolatalı", ikon: "cikolata", renk: "cikolata", urunler: [
           ["Mocha Ice", 260, "Espresso, Belçika çikolatası, soğuk süt, buz"], ["White Chocolate Ice", 260, "Beyaz Belçika çikolatası, soğuk süt, buz"],
           ["White Chocolate Mocha Ice", 260, "Espresso, beyaz Belçika çikolatası, soğuk süt, buz"]
-        ]},
-        { ad: "Bubble Tea", ikon: "damla", renk: "adacayi", urunler: [
-          ["Aloe Vera Bubble Tea", 240, "Aloe vera, tapyoka incileri"], ["Mango Lime Bubble Tea", 240, "Mango ve lime, tapyoka incileri"]
         ]}
       ]
     ]

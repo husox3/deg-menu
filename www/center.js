@@ -94,10 +94,11 @@ window.runCenter = function (C, S, show, playLogo) {
 
   // diğerleri
   var SISE='<path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z"/><path d="M8 12h8M8 17h8"/>';
-  var DPAL=[PAL[1],PAL[0],PAL[3]];
+  var DPAL=[PAL[1],PAL[0],PAL[2],PAL[3]];
   var DIKON={
     sandvic:'<path d="M3 10c0-3 4-6 9-6s9 3 9 6z"/><path d="M3 13h18"/><path d="M4 16h16l-1 3H5z"/><path d="M3 13c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/>',
     pasta:'<path d="M3 20h18"/><path d="M4 20v-7l14-6 2 2v11"/><path d="M4 13l14-6"/><path d="M4 16.5h16"/><path d="M15 4.5c0-1.2 1-2 2-2"/><circle cx="17" cy="5" r="1"/>',
+    kruvasan:'<path d="M12 6c3 0 5 2.5 5 5.5V17c-1.6 1-3.2 1.4-5 1.4S8.6 18 7 17v-5.5C7 8.5 9 6 12 6z"/><path d="M7 11.5C5 11 3.5 12 3 14.5c1.3 1.4 2.6 2 4 2.2"/><path d="M17 11.5c2-.5 3.5.5 4 3-1.3 1.4-2.6 2-4 2.2"/><path d="M10 7v11M14 7v11"/>',
     seker:'<path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"/><path d="M8 12L3 8.5v7z"/><path d="M16 12l5-3.5v7z"/><path d="M10.5 9.5l3 5"/>'
   };
   var dh='';
@@ -123,6 +124,7 @@ window.runCenter = function (C, S, show, playLogo) {
   }
   dS.innerHTML=dh;
   if(C.diger.length>=3) dS.className+=' uc';
+  if(C.diger.length>=4) dS.className+=' dort';
 
   // akış: kombo çifti, kombo çifti, tatlı, kombo çifti, diğer; her birinin arasında logo
   var seq=[];
