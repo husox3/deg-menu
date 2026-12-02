@@ -160,7 +160,7 @@ window.runCenter = function (C, S, show, playLogo) {
     if(s[0]==='k'){ renderCift(s[1]); show(kS); }
     else if(s[0]==='t'){ show(tS); hiT=setInterval(function(){ if(hi>=0)cards[hi].classList.remove('hi'); hi=(hi+1)%cards.length; cards[hi].classList.add('hi'); },3000); }
     else if(s[0]==='d'){ show(dS); }
-    else if(s[0]==='a'){ var a=C.afisler[s[1]]; aS.innerHTML='<img src="afis/'+a.dosya+'">'; show(aS); }
+    else if(s[0]==='a'){ var a=C.afisler[s[1]]; aS.innerHTML='<img src="'+(window.VARLIK||'')+'afis/'+a.dosya+'">'; show(aS); }
     else { playLogo(function(){}); }
   }
   function senk(){

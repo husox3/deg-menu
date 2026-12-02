@@ -535,9 +535,24 @@
 </div>
 
 <script>
-  // önbelleği atla: her açılışta güncel menü ve çizimler
-  var v=Date.now();
-  document.write('<script src="menu.js?'+v+'"><\/script><script src="art.js?'+v+'"><\/script><script src="center.js?'+v+'"><\/script>');
+  // Yerel: her açılışta güncel menü ve çizimler (önbelleği atla).
+  // LG (uzak=1): menü/çizim/afiş verisi GitHub'dan çekilir; internet yoksa gömülü kopyaya düşer.
+  (function(){
+    var base='https://raw.githubusercontent.com/husox3/deg-menu/main/';
+    var uzak=/[?&]uzak=1/.test(location.search);
+    if(uzak){
+      try{
+        var get=function(f){var x=new XMLHttpRequest();x.open('GET',base+f+'?'+Date.now(),false);x.send(null);if(x.status<200||x.status>=300)throw 0;return x.responseText;};
+        var m=get('menu.js'),a=get('art.js'),c=get('center.js');
+        window.VARLIK=base;  // foto/afiş de uzaktan
+        document.write('<script>'+m+'<\/script><script>'+a+'<\/script><script>'+c+'<\/script>');
+        return;
+      }catch(e){ /* çevrimdışı: gömülü sürüme düş */ }
+    }
+    window.VARLIK='';
+    var v=Date.now();
+    document.write('<script src="menu.js?'+v+'"><\/script><script src="art.js?'+v+'"><\/script><script src="center.js?'+v+'"><\/script>');
+  })();
 </script>
 <script>
 (function(){
@@ -665,7 +680,7 @@
       var rk2=RENK[sr.renk]||RENK.adacayi, ayni=sr.urunler.every(function(u){return u[1]===sr.urunler[0][1]});
       var items=sr.urunler.map(function(u){return '<span>'+esc(u[0])+(ayni?'':'<b>'+u[1]+'<small>TL</small></b>')+'</span>'}).join(' <i>·</i> ');
       return '<div class="'+(tekli?'':'strip ')+'" style="--acc:'+rk2[0]+';--tint:'+rk2[1]+'">'.replace('class=""','')+
-        '<div class="sic">'+(sr.foto?'<img src="foto/'+sr.foto+'.jpg">':(sr.ikon==='fincan'?FINCAN:SISE2))+'</div>'+
+        '<div class="sic">'+(sr.foto?'<img src="'+(window.VARLIK||'')+'foto/'+sr.foto+'.jpg">':(sr.ikon==='fincan'?FINCAN:SISE2))+'</div>'+
         '<div class="st">'+esc(sr.ad).replace(' ','<br>')+'</div><div class="si">'+items+'</div>'+
         (ayni?'<div class="sp"><small>HER BİRİ</small><b>'+sr.urunler[0][1]+'<small>TL</small></b></div>':'')+'</div>';
     };
