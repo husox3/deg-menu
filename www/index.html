@@ -538,7 +538,7 @@
   // Yerel: her açılışta güncel menü ve çizimler (önbelleği atla).
   // LG (uzak=1): menü/çizim/afiş verisi GitHub'dan çekilir; internet yoksa gömülü kopyaya düşer.
   (function(){
-    var base='https://raw.githubusercontent.com/husox3/deg-menu/main/';
+    var base='https://raw.githubusercontent.com/husox3/deg-menu/main/www/';
     var uzak=/[?&]uzak=1/.test(location.search);
     if(uzak){
       try{
@@ -564,7 +564,19 @@
   var tema=(location.search.match(/tema=(\w+)/)||[])[1]||window.TEMA||'normal';
   // tema "oto": Maslak (Sarıyer) gün doğumu-batımı arası açık, gece koyu yılbaşı; geçişte sayfa kendini yeniler
   if(tema==='oto'){
-    var gn=gunes(new Date(),41.1086,29.0219), simdi=Date.now();
+    // Kesintide LG saati 2023'e düşebiliyor: saat geçersizse yan ekranın saatini kullan (bekçi 8098)
+    var simdi=Date.now();
+    if(new Date().getFullYear()<2025){
+      var ofs=+(localStorage.getItem('saatOfs')||0);
+      if(ofs) simdi+=ofs;
+      ['192.168.1.140','192.168.1.141'].forEach(function(ip){
+        try{ var x=new XMLHttpRequest(); x.open('GET','http://'+ip+':8098/?'+Math.random(),true); x.timeout=5000;
+          x.onload=function(){ var g=+x.responseText; if(g>1735689600000){ var y=g-Date.now();
+            if(Math.abs(y-ofs)>600000){ localStorage.setItem('saatOfs',y); location.reload(); } } };
+          x.send(null); }catch(e){}
+      });
+    }
+    var gn=gunes(new Date(simdi),41.1086,29.0219);
     tema=(simdi>=gn.dogus&&simdi<gn.batis)?'acik':'yilbasi';
     var sonraki=simdi<gn.dogus?gn.dogus:simdi<gn.batis?gn.batis:gunes(new Date(simdi+864e5),41.1086,29.0219).dogus;
     setTimeout(function(){location.reload();},Math.max(60000,sonraki-simdi+30000));
